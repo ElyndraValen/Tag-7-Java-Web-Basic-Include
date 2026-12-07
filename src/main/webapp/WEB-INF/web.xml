@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+             https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+    <display-name>Tag 7 – Include-Action vs Include-Direktive</display-name>
+    <!-- fmt:formatNumber braucht eine Locale; ohne Accept-Language-Header gibt JSTL sonst unformatiert aus -->
+    <context-param>
+        <param-name>jakarta.servlet.jsp.jstl.fmt.fallbackLocale</param-name>
+        <param-value>de-DE</param-value>
+    </context-param>
+    <!-- Alle JSPs (auch Fragmente ohne page-Direktive, z. B. meta-tags.jsp) als UTF-8 lesen -->
+    <jsp-config>
+        <jsp-property-group>
+            <url-pattern>*.jsp</url-pattern>
+            <page-encoding>UTF-8</page-encoding>
+        </jsp-property-group>
+    </jsp-config>
+    <session-config><session-timeout>30</session-timeout></session-config>
+    <welcome-file-list><welcome-file>index.jsp</welcome-file></welcome-file-list>
+</web-app>
